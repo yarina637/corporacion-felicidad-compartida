@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporación Felicidad Compartida</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<style>
+  /* Fondo general con textura de papel reciclado/algodón */
+  .bg-papel-artesanal {
+    background-color: #fcfaf6;
+    background-image: 
+      radial-gradient(rgba(217, 140, 108, 0.04) 1px, transparent 1px),
+      radial-gradient(rgba(120, 113, 108, 0.03) 1px, #fcfaf6 1px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+  }
+</style>
+<body class="bg-papel-artesanal text-stone-800 antialiased min-h-screen">
+
+    <!-- BARRA SUPERIOR LIMPIA CON COLOR #4CBBC6 -->
+    <header class="bg-[#4CBBC6] border-b border-[#3faab4] sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+            
+            <!-- Logo Ovalado / Cápsula Horizontal y Títulos con Máxima Legibilidad -->
+            <div class="flex items-center gap-3.5">
+                <div class="bg-white/95 px-2.5 py-1 rounded-2xl shadow-md border-2 border-white/60 flex items-center justify-center overflow-hidden shrink-0">
+                    <img src="images/logof.png" alt="Logo Corporación Felicidad Compartida" class="h-10 md:h-12 w-auto object-contain">
+                </div>
+                <div>
+                    <!-- TÍTULO EN BLANCO PURO CON SOMBRA DE PROFUNDIDAD -->
+                    <h1 class="font-bold text-base md:text-xl tracking-tight leading-tight text-white drop-shadow-[0_2px_4px_rgba(15,65,72,0.5)]">
+                        Corporación Felicidad Compartida
+                    </h1>
+                    <!-- SUBTÍTULO CON CALIDEZ Y CONTRASTE -->
+                    <p class="text-xs font-medium hidden sm:block text-[#FFF5EB] drop-shadow-[0_1px_2px_rgba(15,65,72,0.4)]">
+                        Madres, Adultos Mayores y Duelo
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navegación y Botones Clave a la Derecha -->
+            <div class="flex items-center gap-3 md:gap-5">
+                <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-white">
+                    <button onclick="abrirModalEsencia()" class="hover:text-stone-900 transition-colors cursor-pointer">Nuestra Esencia</button>
+                    <button onclick="abrirModalApoyar()" class="hover:text-stone-900 transition-colors cursor-pointer">Apoyar la Corporación</button>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <!-- Botón de Acceso Interno -->
+                    <button onclick="abrirModalRegistro()" class="bg-white/20 hover:bg-white/30 text-white border border-white/30 text-xs md:text-sm font-semibold px-3.5 py-2 rounded-xl transition-colors cursor-pointer backdrop-blur-sm">
+                        + Acceso Interno
+                    </button>
+                    
+                    <button onclick="abrirModalApoyar()" class="bg-stone-900 hover:bg-stone-800 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-xl transition-colors shadow-sm cursor-pointer">
+                        Donar
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+<!-- CONTENIDO PRINCIPAL EN CUADRÍCULA BENTO -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-10 space-y-6">
+
+    <!-- FILA SUPERIOR: PORTADA AMPLIA Y BRÚJULA -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Portada Emotiva Ampliada (8 columnas) -->
+        <div class="lg:col-span-8 relative rounded-3xl overflow-hidden shadow-sm border border-stone-200 flex flex-col justify-end min-h-[460px] lg:min-h-[540px]">
+            <img src="images/portada_madre.png" alt="Acompañamiento en Corporación Felicidad Compartida" class="absolute inset-0 w-full h-full object-cover object-center brightness-95">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/85 via-stone-900/25 to-transparent"></div>
+            
+            <div class="relative p-6 md:p-10 text-white z-10">
+                <span class="bg-[#F4B49A] text-stone-900 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full w-fit mb-3 inline-block shadow-sm">
+                    Corporación Felicidad Compartida
+                </span>
+                <h2 class="text-2xl md:text-4xl font-bold tracking-tight mb-2 max-w-2xl">
+                    Caminamos juntos cuando la vida se pone difícil.
+                </h2>
+                <p class="text-stone-200 text-sm md:text-base font-light max-w-xl">
+                    Un espacio seguro para sanar, recibir apoyo y encontrar una mano amiga en los momentos que más importan.
+                </p>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Brújula e Impacto (4 columnas) -->
+        <div class="lg:col-span-4 flex flex-col gap-5 justify-between">
+            <!-- Tarjeta Superior: Brújula Emocional Compacta -->
+            <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm">
+                <h3 class="font-bold text-stone-900 text-sm mb-0.5 flex items-center gap-1.5">
+                    <i data-lucide="compass" class="w-4 h-4 text-[#D98C6C] shrink-0"></i> Brújula Emocional
+                </h3>
+                <p class="text-[11px] text-stone-500 mb-3">¿Qué te trae hoy por aquí? Elige tu camino:</p>
+                
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="abrirModalApoyoPre('Madres Solas')" class="p-2.5 rounded-2xl border border-stone-200 hover:border-[#D98C6C] hover:bg-[#F4B49A]/5 text-left transition-all group cursor-pointer flex items-center gap-2.5">
+                        <span class="text-base shrink-0">👩‍👧</span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] leading-tight">Soy madre, me siento sola</div>
+                            <div class="text-[10px] text-stone-500 truncate">Busco red de apoyo y respiro</div>
+                        </div>
+                    </button>
+                    
+                    <button onclick="abrirModalApoyoPre('Acompañamiento en Duelo')" class="p-2.5 rounded-2xl border border-stone-200 hover:border-[#D98C6C] hover:bg-[#F4B49A]/5 text-left transition-all group cursor-pointer flex items-center gap-2.5">
+                        <span class="text-base shrink-0">🕊️</span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] leading-tight">Atravieso un duelo</div>
+                            <div class="text-[10px] text-stone-500 truncate">Contención tras una pérdida</div>
+                        </div>
+                    </button>
+
+                    <button onclick="abrirModalApoyoPre('Adultos Mayores')" class="p-2.5 rounded-2xl border border-stone-200 hover:border-[#D98C6C] hover:bg-[#F4B49A]/5 text-left transition-all group cursor-pointer flex items-center gap-2.5">
+                        <span class="text-base shrink-0">🧓</span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] leading-tight">Para un adulto mayor</div>
+                            <div class="text-[10px] text-stone-500 truncate">Compañía, visitas y escucha</div>
+                        </div>
+                    </button>
+                    
+                    <button onclick="abrirModalApoyar()" class="p-2.5 rounded-2xl border border-stone-200 hover:border-[#D98C6C] hover:bg-[#F4B49A]/5 text-left transition-all group cursor-pointer flex items-center gap-2.5">
+                        <span class="text-base shrink-0">💛</span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] leading-tight">Quiero ayudar / donar</div>
+                            <div class="text-[10px] text-stone-500 truncate">Servicio voluntario o padrino</div>
+                        </div>
+                    </button>
+                    <!-- 👉 Texto de apoyo ajustado para que no expanda de más la tarjeta -->
+                <div class="mt-3 pt-2.5 border-t border-stone-100 text-[10px] text-stone-600 leading-snug text-center">
+                    <strong class="text-stone-900">No tienes que cargarlo sola.</strong> Te conectamos con círculos de madres, orientación psicológica y redes de cuidado gratuito.
+                </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Inferior: Barra de Impacto -->
+            <div class="bg-[#F4B49A]/15 border border-[#F4B49A]/40 rounded-3xl p-5 flex-1 flex flex-col justify-center">
+                <div class="grid grid-cols-3 gap-2 text-center items-center">
+                    <div class="px-1">
+                        <span class="block text-base md:text-lg font-bold text-[#D98C6C]">100%</span>
+                        <span class="block text-[10px] text-stone-700 font-medium leading-tight mt-0.5">Presencia humana</span>
+                    </div>
+                    <div class="px-1 border-x border-[#D98C6C]/20">
+                        <span class="block text-base md:text-lg font-bold text-[#D98C6C]">3 Pilares</span>
+                        <span class="block text-[10px] text-stone-700 font-medium leading-tight mt-0.5">Madres, abuelos y duelo</span>
+                    </div>
+                    <div class="px-1">
+                        <span class="block text-base md:text-lg font-bold text-[#D98C6C]">Conexión</span>
+                        <span class="block text-[10px] text-stone-700 font-medium leading-tight mt-0.5">Real en comunidad</span>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+<!-- SECCIÓN INFERIOR DIVIDIDA: BITÁCORA (8 COLS) Y ARTÍCULOS RELACIONADOS (4 COLS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- Bitácora de Esperanza (8 columnas) -->
+        <section class="lg:col-span-8 bg-white rounded-3xl p-6 md:p-8 border border-stone-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3">
+                <div>
+                    <h3 class="text-xl md:text-2xl font-bold text-stone-900 mb-1">Bitácora de Esperanza</h3>
+                    <p class="text-stone-600 text-xs md:text-sm">Memoria viva de nuestra labor y acompañamiento diario.</p>
+                </div>
+            </div>
+
+            <!-- Filtros por Categoría -->
+            <div class="mb-6">
+                <div id="filtrosContainer" class="flex flex-wrap gap-2">
+                    <button onclick="filtrarCategoria('Todas')" id="filtro-Todas" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F4B49A] text-stone-900 transition-all shadow-sm cursor-pointer">Todas</button>
+                    <button onclick="filtrarCategoria('Madres Solas')" id="filtro-Madres Solas" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer">Madres Solas</button>
+                    <button onclick="filtrarCategoria('Adultos Mayores')" id="filtro-Adultos Mayores" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer">Adultos Mayores</button>
+                    <button onclick="filtrarCategoria('Acompañamiento en Duelo')" id="filtro-Acompañamiento en Duelo" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer">Duelo</button>
+                    <button onclick="filtrarCategoria('General')" id="filtro-General" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer">General</button>
+                </div>
+            </div>
+
+            <!-- Lista de Historial -->
+            <div id="listaNotas" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <p class="text-xs text-stone-500 italic bg-stone-50 p-6 rounded-2xl border border-stone-200 col-span-full text-center">Cargando registros...</p>
+            </div>
+        </section>
+
+        
+<!-- Columna Lateral: Artículos y Guías -->
+<!-- Columna Lateral: Artículos y Guías con fondo artesanal sutil -->
+<aside class="lg:col-span-4 rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4 relative overflow-hidden" 
+       style="background-color: #f6faf9; background-image: radial-gradient(rgba(76, 187, 198, 0.25) 1px, transparent 1px); background-size: 24px 24px;">
+           <div class="flex justify-between items-center border-b border-stone-100 pb-3">
+        <div>
+            <h3 class="font-bold text-stone-900 text-base flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-[#D98C6C]"></i> Artículos y Guías
+            </h3>
+            <p class="text-[11px] text-stone-500">Reflexiones y lecturas de apoyo</p>
+            
+        </div>
+        
+        <!-- 🔑 BOTÓN DE CREAR ARTÍCULO -->
+        <button onclick="abrirModalCrearArticulo()" id="btnNuevoArticulo" class="bg-[#F4B49A]/30 hover:bg-[#F4B49A]/50 text-stone-900 text-xs font-bold px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer flex items-center gap-1 shrink-0">
+            + Crear Artículo
+        </button>
+    </div>
+
+    <!-- 🔍 AQUÍ COLOCAMOS EL BUSCADOR -->
+    <div>
+        <input type="text" id="buscadorArticulos" placeholder="🔍 Buscar un artículo o guía..." 
+               class="w-full px-3.5 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50 focus:outline-none focus:border-[#4CBBC6] text-stone-800 placeholder-stone-400 shadow-inner transition-all"
+               oninput="filtrarArticulos(this.value)">
+    </div>
+
+    <!-- Contenedor con scroll interno -->
+    <div id="listaArticulos" class="space-y-3 max-h-[550px] overflow-y-auto pr-1">
+        <p class="text-xs text-stone-500 italic p-3 text-center">Cargando artículos...</p>
+    </div>
+</aside>
+
+    </div>
+
+</main>
+
+    <!-- PIE DE PÁGINA EN COLOR TURQUESA INSTITUCIONAL -->
+    <footer class="bg-[#4CBBC6] border-t border-[#3faab4] py-8 text-center text-xs text-white font-medium mt-16 shadow-inner">
+        <div class="max-w-7xl mx-auto px-6 space-y-1">
+            <p class="font-bold tracking-wide">Corporación Felicidad Compartida © 2026</p>
+            <p class="text-white/90">Diseñado con calidez para transformar vidas y tender manos amigas.</p>
+        </div>
+    </footer>
+
+<!-- MODAL 1: ACCESO INTERNO Y GESTIÓN DE NOTAS -->
+<div id="modal-registro" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-stone-200 relative p-6 md:p-8">
+        <button onclick="cerrarModalRegistro()" class="float-right w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:bg-stone-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+
+        <!-- VISTA A: FORMULARIO DE LOGIN (Se muestra por defecto) -->
+        <div id="seccionLogin">
+            <div class="mb-5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#D98C6C] bg-[#F4B49A]/20 px-3 py-1 rounded-full">Seguridad</span>
+                <h4 class="font-bold text-stone-900 text-lg mt-2">Acceso Administrativo</h4>
+                <p class="text-xs text-stone-500 mt-1">Ingresa tus credenciales para publicar en la bitácora.</p>
+            </div>
+
+            <form id="loginForm" onsubmit="manejarLogin(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Correo Electrónico</label>
+                    <input type="email" id="loginEmail" placeholder="admin@felicidadcompartida.org" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required>
+                </div>
+                <div class="pt-2 flex gap-2">
+                    <button type="button" onclick="cerrarModalRegistro()" class="w-1/3 bg-stone-100 text-stone-700 font-semibold py-2.5 rounded-xl text-xs cursor-pointer">Cancelar</button>
+                    <button type="submit" class="w-2/3 bg-stone-900 text-white font-semibold py-2.5 rounded-xl text-xs cursor-pointer shadow-sm">Entrar al Sistema</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- VISTA B: FORMULARIO DE CREAR / EDITAR NOTA (Oculto hasta iniciar sesión) -->
+        <div id="seccionCrearNota" class="hidden">
+            <div class="mb-5 flex justify-between items-center">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Sesión Activa</span>
+                    <h4 class="font-bold text-stone-900 text-lg mt-2" id="modalTituloNota">Registrar nuevo caso o nota</h4>
+                </div>
+                <button onclick="cerrarSesionAdmin()" class="text-xs text-red-600 font-semibold hover:underline cursor-pointer">Cerrar sesión</button>
+            </div>
+
+            <form id="notaForm" class="space-y-3.5" enctype="multipart/form-data">
+                <!-- CAMPO OCULTO PARA SABER SI ES NUEVO O EDITANDO -->
+                <input type="hidden" id="nota_id" name="id" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Responsable</label>
+                        <input type="text" id="autor" name="autor" placeholder="Ej. Camila Torres" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Área de Apoyo</label>
+                        <select id="categoria" name="categoria" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none bg-white">
+                            <option value="Madres Solas">Madres Solas</option>
+                            <option value="Adultos Mayores">Adultos Mayores</option>
+                            <option value="Acompañamiento en Duelo">Acompañamiento en Duelo</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Detalle del Registro</label>
+                    <textarea id="mensaje" name="mensaje" rows="3" placeholder="Observaciones o avances..." class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Fotografía (Opcional - dejar vacío para mantener la actual)</label>
+                    <input type="file" id="imagen" name="imagen" accept="image/*" class="w-full text-xs text-stone-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#F4B49A]/30 file:text-stone-900 cursor-pointer">
+                </div>
+                <div class="pt-2 flex gap-2 items-center">
+                    <!-- Botón Eliminar (Oculto por defecto, aparece al editar) -->
+                    <button type="button" id="btnEliminarNota" onclick="eliminarNotaActual()" class="hidden px-3 bg-red-50 text-red-600 font-semibold py-2.5 rounded-xl text-xs cursor-pointer hover:bg-red-100 transition-colors">
+                        🗑️ Eliminar
+                    </button>
+                    
+                    <!-- Botón Cancelar -->
+                    <button type="button" onclick="cerrarModalRegistro()" class="w-1/3 bg-stone-100 text-stone-700 font-semibold py-2.5 rounded-xl text-xs cursor-pointer">
+                        Cancelar
+                    </button>
+                    
+                    <!-- Botón Guardar / Actualizar -->
+                    <button type="submit" id="btnGuardarNota" class="flex-1 bg-stone-900 text-white font-semibold py-2.5 rounded-xl text-xs cursor-pointer shadow-sm">
+                        Guardar en MySQL
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+
+    <!-- MODAL 2: NUESTRA ESENCIA -->
+<div id="modal-esencia" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-stone-50 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-stone-200 relative p-6 md:p-8">
+        <button onclick="cerrarModalEsencia()" class="sticky top-0 float-right z-10 w-9 h-9 rounded-full bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 flex items-center justify-center font-bold shadow-sm cursor-pointer">✕</button>
+
+        <div class="text-center max-w-xl mx-auto mb-8 pt-2">
+            <span class="text-xs font-bold tracking-wider uppercase text-[#D98C6C] bg-[#F4B49A]/20 px-3 py-1 rounded-full">Nuestro Propósito</span>
+            <h3 class="text-xl md:text-2xl font-bold text-stone-900 mt-2 mb-2">Un refugio de amor, escucha y dignidad</h3>
+        </div>
+
+        <!-- Bloque superior: Esencia y A quiénes acompañamos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2">
+                <h4 class="font-bold text-stone-900">Nuestra Esencia</h4>
+                <p class="text-stone-600 text-xs md:text-sm leading-relaxed">Creemos firmemente que las cargas más pesadas se vuelven más ligeras cuando se comparten. Ofrecemos presencia humana genuina.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-2">
+                <h4 class="font-bold text-stone-900">A quiénes acompañamos</h4>
+                <ul class="text-stone-600 text-xs md:text-sm space-y-1.5">
+                    <li>• <strong>Madres solas:</strong> Apoyo integral.</li>
+                    <li>• <strong>Adultos mayores:</strong> Espacios contra la soledad.</li>
+                    <li>• <strong>Duelo:</strong> Círculos de apoyo empático.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sección interactiva: ¿Cómo acompañamos? -->
+        <div class="mt-6 pt-6 border-t border-stone-200">
+            <div class="text-center mb-5">
+                <h4 class="text-base md:text-lg font-bold text-stone-900">¿Cómo acompañamos?</h4>
+                <p class="text-stone-500 text-xs md:text-sm">Selecciona cada espacio para conocer cómo funciona</p>
+            </div>
+
+            <!-- Botones / Pestañas de selección -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                <button type="button" onclick="mostrarPrograma('madres')" id="btn-prog-madres"
+                    class="prog-btn text-left p-4 rounded-2xl border-2 border-[#D98C6C] bg-white shadow-sm transition-all cursor-pointer">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#D98C6C] bg-[#F4B49A]/20 px-2.5 py-0.5 rounded-full mb-1.5">Crianza y Red</span>
+                    <h5 class="font-bold text-stone-900 text-sm md:text-base">Madres que sostienen</h5>
+                    <p class="text-stone-500 text-xs mt-1">Ver detalles del espacio →</p>
+                </button>
+
+                <button type="button" onclick="mostrarPrograma('tardes')" id="btn-prog-tardes"
+                    class="prog-btn text-left p-4 rounded-2xl border border-stone-200 bg-white/70 hover:bg-white hover:border-[#D98C6C]/50 transition-all cursor-pointer">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#D98C6C] bg-[#F4B49A]/20 px-2.5 py-0.5 rounded-full mb-1.5">Vínculo y Memoria</span>
+                    <h5 class="font-bold text-stone-900 text-sm md:text-base">Tardes de compañía</h5>
+                    <p class="text-stone-500 text-xs mt-1">Ver detalles del espacio →</p>
+                </button>
+
+                <button type="button" onclick="mostrarPrograma('duelo')" id="btn-prog-duelo"
+                    class="prog-btn text-left p-4 rounded-2xl border border-stone-200 bg-white/70 hover:bg-white hover:border-[#D98C6C]/50 transition-all cursor-pointer">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#D98C6C] bg-[#F4B49A]/20 px-2.5 py-0.5 rounded-full mb-1.5">Sanación y Escucha</span>
+                    <h5 class="font-bold text-stone-900 text-sm md:text-base">Sendero en el duelo</h5>
+                    <p class="text-stone-500 text-xs mt-1">Ver detalles del espacio →</p>
+                </button>
+            </div>
+
+            <!-- Panel de contenido dinámico -->
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                <!-- Contenido 1: Madres que sostienen -->
+                <div id="contenido-madres" class="prog-contenido space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                        <h5 class="font-bold text-stone-900 text-base md:text-lg">Madres que sostienen</h5>
+                        <span class="text-xs font-medium text-stone-500 bg-stone-100 px-3 py-1 rounded-full">Encuentros semanales · Presencial y Virtual</span>
+                    </div>
+                    <p class="text-stone-600 text-xs md:text-sm leading-relaxed">
+                        Un espacio seguro pensado para mujeres que asumen la crianza y el sustento del hogar en solitario. Aquí no tienes que poder con todo sola: compartimos experiencias reales, aliviamos la carga emocional y construimos una red solidaria entre madres.
+                    </p>
+                    <ul class="text-stone-600 text-xs md:text-sm space-y-1.5 pt-1">
+                        <li>• <strong>Círculos de escucha y autocuidado:</strong> Sesiones guiadas para soltar el agotamiento emocional sin juicios.</li>
+                        <li>• <strong>Orientación práctica:</strong> Talleres sobre crianza respetuosa, gestión del tiempo y bienestar familiar.</li>
+                        <li>• <strong>Red de apoyo mutuo:</strong> Conexión directa con otras madres que atraviesan etapas similares.</li>
+                    </ul>
+                    <div class="pt-2">
+                        <a href="https://wa.me/573000000000?text=Hola,%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20el%20programa%20Madres%20que%20sostienen" target="_blank" 
+                            class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#22bf5b] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                            💬 Pedir información por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contenido 2: Tardes de compañía -->
+                <div id="contenido-tardes" class="prog-contenido hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                        <h5 class="font-bold text-stone-900 text-base md:text-lg">Tardes de compañía</h5>
+                        <span class="text-xs font-medium text-stone-500 bg-stone-100 px-3 py-1 rounded-full">Encuentros presenciales y visitas · Sin costo</span>
+                    </div>
+                    <p class="text-stone-600 text-xs md:text-sm leading-relaxed">
+                        Combatimos la soledad no deseada devolviendo el valor de la conversación pausada y la presencia afectuosa. Creamos tardes cálidas donde las historias de vida de nuestros adultos mayores son escuchadas y celebradas.
+                    </p>
+                    <ul class="text-stone-600 text-xs md:text-sm space-y-1.5 pt-1">
+                        <li>• <strong>Tertulias con café y lectura:</strong> Espacios grupales de conversación, música y juegos de memoria.</li>
+                        <li>• <strong>Acompañamiento personalizado:</strong> Visitas y llamadas de seguimiento para quienes tienen movilidad reducida.</li>
+                        <li>• <strong>Rescate de memoria:</strong> Actividades creativas para compartir saberes, anécdotas y tradiciones.</li>
+                    </ul>
+                    <div class="pt-2">
+                        <a href="https://wa.me/573000000000?text=Hola,%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20Tardes%20de%20compa%C3%B1%C3%ADa" target="_blank" 
+                            class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#22bf5b] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                            💬 Pedir información por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contenido 3: Sendero en el duelo -->
+                <div id="contenido-duelo" class="prog-contenido hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+                        <h5 class="font-bold text-stone-900 text-base md:text-lg">Sendero en el duelo</h5>
+                        <span class="text-xs font-medium text-stone-500 bg-stone-100 px-3 py-1 rounded-full">Grupos pequeños · Acompañamiento continuo</span>
+                    </div>
+                    <p class="text-stone-600 text-xs md:text-sm leading-relaxed">
+                        Cada pérdida tiene su propio ritmo y merece ser acompañada con profundo respeto. Acompañamos a personas que atraviesan la partida de un ser querido, brindando contención humana para transitar el dolor sin prisa.
+                    </p>
+                    <ul class="text-stone-600 text-xs md:text-sm space-y-1.5 pt-1">
+                        <li>• <strong>Círculos de palabra y silencio:</strong> Un refugio confidencial donde validar cada emoción del proceso.</li>
+                        <li>• <strong>Herramientas para el día a día:</strong> Recursos sencillos para afrontar fechas significativas y momentos difíciles.</li>
+                        <li>• <strong>Acompañamiento empático:</strong> Caminamos a tu lado hasta que el recuerdo pueda habitarse con serenidad.</li>
+                    </ul>
+                    <div class="pt-2">
+                        <a href="https://wa.me/573000000000?text=Hola,%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20Sendero%20en%20el%20duelo" target="_blank" 
+                            class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#22bf5b] text-white text-xs font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                            💬 Pedir información por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center">
+            <button onclick="cerrarModalEsencia()" class="bg-stone-800 text-white text-xs font-semibold px-6 py-2.5 rounded-xl cursor-pointer hover:bg-stone-700 transition-colors">Volver a la página principal</button>
+        </div>
+    </div>
+</div>
+
+
+    <!-- MODAL 3: APOYAR LA CORPORACIÓN / DONACIONES -->
+    <div id="modal-apoyar" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-stone-50 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-stone-200 relative p-6 md:p-8">
+            <button onclick="cerrarModalApoyar()" class="sticky top-0 float-right z-10 w-9 h-9 rounded-full bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 flex items-center justify-center font-bold shadow-sm cursor-pointer">✕</button>
+
+            <div class="text-center mb-6 pt-2 space-y-2">
+                <span class="text-xs font-bold tracking-wider uppercase text-[#D98C6C] bg-[#F4B49A]/20 px-3 py-1 rounded-full">Donaciones</span>
+                <h3 class="text-xl md:text-2xl font-bold text-stone-900 mt-2 mb-1">Tu aporte enciende una luz</h3>
+                <p class="text-stone-600 text-xs md:text-sm max-w-xl mx-auto leading-relaxed">
+                    Cada contribución se convierte en pañales, mercados para madres solas, talleres para abuelos y apoyo psicológico en duelo. 
+                    Tu aporte permite que nuestros círculos de apoyo, visitas y terapias sigan siendo gratuitas para quienes más lo necesitan.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 border-b border-stone-200 pb-4 mb-6 justify-center">
+                <button onclick="cambiarTabModal('digital')" id="tab-digital" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-[#F4B49A] text-stone-900 shadow-sm cursor-pointer">Nequi / Daviplata</button>
+                <button onclick="cambiarTabModal('banco')" id="tab-banco" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Cuenta Bancaria</button>
+                <button onclick="cambiarTabModal('especie')" id="tab-especie" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer">Aporte en Especie</button>
+            </div>
+
+            <div id="contenido-digital" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-stone-200 flex items-center justify-between shadow-sm">
+                        <div>
+                            <div class="text-xs font-bold text-stone-400 uppercase">Nequi Oficial</div>
+                            <div class="text-base font-bold text-stone-900 tracking-wider">310 000 0000</div>
+                        </div>
+                        <button onclick="copiarTexto('3100000000', '¡Número de Nequi copiado!')" class="bg-[#F4B49A]/30 hover:bg-[#F4B49A]/50 text-stone-900 text-xs font-bold px-3 py-1.5 rounded-xl transition-colors cursor-pointer">Copiar</button>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-stone-200 flex items-center justify-between shadow-sm">
+                        <div>
+                            <div class="text-xs font-bold text-stone-400 uppercase">Daviplata Oficial</div>
+                            <div class="text-base font-bold text-stone-900 tracking-wider">320 000 0000</div>
+                        </div>
+                        <button onclick="copiarTexto('3200000000', '¡Número de Daviplata copiado!')" class="bg-[#F4B49A]/30 hover:bg-[#F4B49A]/50 text-stone-900 text-xs font-bold px-3 py-1.5 rounded-xl transition-colors cursor-pointer">Copiar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contenido-banco" class="space-y-4 hidden">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm">
+                    <div>
+                        <div class="text-xs font-bold text-[#D98C6C] bg-[#F4B49A]/20 inline-block px-2.5 py-1 rounded-md mb-2">Cuenta de Ahorros Bancolombia</div>
+                        <div class="text-lg font-bold text-stone-900 tracking-wider">000-000000-00</div>
+                        <div class="text-xs text-stone-600 mt-1">NIT: 900.000.000-1 • Corporación Felicidad Compartida</div>
+                    </div>
+                    <button onclick="copiarTexto('000000000000', '¡Número de cuenta copiado!')" class="w-full sm:w-auto bg-[#F4B49A] hover:bg-[#e09e84] text-stone-900 text-xs font-bold px-5 py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer">Copiar Cuenta</button>
+                </div>
+            </div>
+
+            <div id="contenido-especie" class="space-y-4 hidden">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 text-stone-700 text-xs md:text-sm space-y-3 text-center shadow-sm">
+                    <p class="font-bold text-stone-900">¿Prefieres donar alimentos no perecederos, pañales o cobijas?</p>
+                    <p>Recibimos aportes físicos en nuestra sede principal o podemos coordinar la recolección.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-[#F4B49A]/15 border border-[#F4B49A]/40 rounded-2xl p-4 text-center space-y-2">
+                <p class="text-xs font-bold text-stone-900">¿Ya realizaste tu aporte y quieres que te agradezcamos?</p>
+                <p class="text-[11px] text-stone-600">Escríbenos por WhatsApp en un solo clic para enviarte un abrazo de agradecimiento:</p>
+                <a href="https://wa.me/573000000000?text=Hola,%20acabo%20de%20realizar%20un%20aporte%20para%20la%20Corporación%20Felicidad%20Compartida." target="_blank" class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors shadow-sm">
+                    Avisar por WhatsApp 💬
+                </a>
+            </div>
+
+            <div class="mt-6 text-center">
+                <button onclick="cerrarModalApoyar()" class="bg-stone-800 text-white text-xs font-semibold px-6 py-2.5 rounded-xl cursor-pointer">Cerrar ventana</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: NO ESTÁS SOLO, ESTAMOS CONTIGO (PRESELECCIONA EL ÁREA) -->
+    <div id="modal-apoyo" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-stone-200 relative p-6 md:p-8">
+            <button onclick="cerrarModalApoyo()" class="float-right w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:bg-stone-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+
+            <div class="mb-5 text-center sm:text-left">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#D98C6C] bg-[#F4B49A]/20 px-3 py-1 rounded-full inline-block mb-2">Refugio de Esperanza</span>
+                <h4 class="font-bold text-stone-900 text-xl tracking-tight">No estás solo, estamos contigo</h4>
+                <p class="text-xs text-stone-500 mt-1">Queremos escucharte y caminar a tu lado. Déjanos tus datos con total confianza y nos comunicaremos contigo.</p>
+            </div>
+
+            <form id="solicitudApoyoForm" onsubmit="enviarSolicitudApoyo(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Tu Nombre o el de tu Familia</label>
+                    <input type="text" id="nombreApoyo" placeholder="Ej. Ana María Gómez" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefonoApoyo" placeholder="Ej. 310 000 0000" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">¿Cómo podemos acompañarte?</label>
+                        <select id="areaApoyo" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none bg-white">
+                            <option value="Madres Solas">Madres Solas</option>
+                            <option value="Adultos Mayores">Adultos Mayores</option>
+                            <option value="Acompañamiento en Duelo">Acompañamiento en Duelo</option>
+                            <option value="Otro / General">Otro / General</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Breve mensaje o situación (Opcional)</label>
+                    <textarea id="detalleApoyo" rows="3" placeholder="Cuéntanos un poco sobre lo que estás viviendo..." class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex gap-2">
+                    <button type="button" onclick="cerrarModalApoyo()" class="w-1/3 bg-stone-100 text-stone-700 font-semibold py-2.5 rounded-xl text-xs cursor-pointer">Cancelar</button>
+                    <button type="submit" class="w-2/3 bg-[#4CBBC6] hover:bg-[#3faab4] text-white font-semibold py-2.5 rounded-xl text-xs cursor-pointer shadow-sm">Enviar Mensaje</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+ <!-- MODAL PARA CREAR / EDITAR ARTÍCULOS -->
+<div id="modal-articulo" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-stone-200 relative p-6 md:p-8">
+        <button onclick="cerrarModalArticulo()" class="float-right w-8 h-8 rounded-full bg-stone-100 text-stone-600 hover:bg-stone-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+
+        <div class="mb-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D98C6C] bg-[#F4B49A]/20 px-3 py-1 rounded-full">Gestión de Contenido</span>
+            <h4 class="font-bold text-stone-900 text-lg mt-2" id="modalTituloArticulo">Crear Nuevo Artículo o Guía</h4>
+        </div>
+
+        <form id="articuloForm" onsubmit="guardarArticulo(event)" class="space-y-3.5">
+            <input type="hidden" id="articulo_id" name="id">
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Título del Artículo</label>
+                <input type="text" id="art_titulo" name="titulo" placeholder="Ej. Cómo gestionar el agotamiento..." class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Categoría / Pilar</label>
+                <select id="art_categoria" name="categoria" class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none bg-white">
+                    <option value="Madres Solas">Madres Solas</option>
+                    <option value="Adultos Mayores">Adultos Mayores</option>
+                    <option value="Acompañamiento en Duelo">Acompañamiento en Duelo</option>
+                    <option value="General">General</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Resumen Corto (para la tarjeta lateral)</label>
+                <textarea id="art_resumen" name="resumen" rows="2" placeholder="Breve descripción que se ve en la columna..." class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Contenido Completo (o reflexiones)</label>
+                <textarea id="art_contenido" name="contenido" rows="4" placeholder="Desarrollo del artículo..." class="w-full px-3.5 py-2 border border-stone-300 rounded-xl text-xs focus:ring-2 focus:ring-[#F4B49A] outline-none" required></textarea>
+            </div>
+
+            <div class="pt-2 flex gap-2">
+                <button type="button" id="btnEliminarArticulo" onclick="eliminarArticuloActual()" class="hidden px-3 bg-red-50 text-red-600 font-semibold py-2.5 rounded-xl text-xs cursor-pointer hover:bg-red-100 transition-colors">🗑️ Eliminar</button>
+                <button type="button" onclick="cerrarModalArticulo()" class="w-1/3 bg-stone-100 text-stone-700 font-semibold py-2.5 rounded-xl text-xs cursor-pointer">Cancelar</button>
+                <button type="submit" class="flex-1 bg-stone-900 text-white font-semibold py-2.5 rounded-xl text-xs cursor-pointer shadow-sm">Guardar Artículo</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // 🎨 Control de pestañas de programas
+    function mostrarPrograma(programa) {
+        document.querySelectorAll('.prog-contenido').forEach(el => el.classList.add('hidden'));
+        
+        document.querySelectorAll('.prog-btn').forEach(btn => {
+            btn.classList.remove('border-2', 'border-[#D98C6C]', 'bg-white', 'shadow-sm');
+            btn.classList.add('border', 'border-stone-200', 'bg-white/70');
+        });
+
+        document.getElementById('contenido-' + programa).classList.remove('hidden');
+
+        const activeBtn = document.getElementById('btn-prog-' + programa);
+        activeBtn.classList.remove('border', 'border-stone-200', 'bg-white/70');
+        activeBtn.classList.add('border-2', 'border-[#D98C6C]', 'bg-white', 'shadow-sm');
+    }
+
+    // Inicializar iconos de Lucide
+    lucide.createIcons();
+
+    let todasLasNotas = [];
+
+    // --- MODALES GENERALES ---
+    function abrirModalRegistro() { 
+        document.getElementById('modal-registro').classList.remove('hidden'); 
+        document.body.style.overflow = 'hidden'; 
+    }
+    
+    function cerrarModalRegistro() { 
+        document.getElementById('modal-registro').classList.add('hidden'); 
+        document.body.style.overflow = ''; 
+    }
+    
+    function abrirModalEsencia() { document.getElementById('modal-esencia').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function cerrarModalEsencia() { document.getElementById('modal-esencia').classList.add('hidden'); document.body.style.overflow = ''; }
+
+    function abrirModalApoyar() { document.getElementById('modal-apoyar').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+    function cerrarModalApoyar() { document.getElementById('modal-apoyar').classList.add('hidden'); document.body.style.overflow = ''; }
+
+    function abrirModalApoyoPre(areaDeseada) {
+        document.getElementById('modal-apoyo').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const selectArea = document.getElementById('areaApoyo');
+        if(selectArea) { selectArea.value = areaDeseada; }
+    }
+    function cerrarModalApoyo() { document.getElementById('modal-apoyo').classList.add('hidden'); document.body.style.overflow = ''; }
+
+    function cambiarTabModal(tipo) {
+        document.getElementById('contenido-digital').classList.add('hidden');
+        document.getElementById('contenido-banco').classList.add('hidden');
+        document.getElementById('contenido-especie').classList.add('hidden');
+        
+        document.getElementById('tab-digital').className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer';
+        document.getElementById('tab-banco').className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer';
+        document.getElementById('tab-especie').className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-stone-100 text-stone-600 hover:bg-stone-200 cursor-pointer';
+
+        document.getElementById('contenido-' + tipo).classList.remove('hidden');
+        document.getElementById('tab-' + tipo).className = 'px-5 py-2.5 rounded-xl text-xs font-bold transition-all bg-[#F4B49A] text-stone-900 shadow-sm cursor-pointer';
+    }
+
+    function copiarTexto(texto, mensajeExito) {
+        navigator.clipboard.writeText(texto).then(() => alert(mensajeExito));
+    }
+
+    // --- COLORES POR CATEGORÍA ---
+    function obtenerClasesCategoria(categoria) {
+        switch (categoria) {
+            case 'Madres Solas': return 'bg-rose-100 text-rose-800 border border-rose-200';
+            case 'Adultos Mayores': return 'bg-amber-100 text-amber-800 border border-amber-200';
+            case 'Acompañamiento en Duelo': return 'bg-sky-100 text-sky-800 border border-sky-200';
+            default: return 'bg-stone-100 text-stone-800 border border-stone-200';
+        }
+    }
+
+    // --- CARGAR Y MOSTRAR NOTAS (BITÁCORA) ---
+    async function cargarNotas() {
+        try {
+            const response = await fetch('http://localhost:3002/api/notas');
+            todasLasNotas = await response.json();
+            mostrarNotas(todasLasNotas);
+        } catch (error) {
+            console.error('Error al cargar notas:', error);
+            document.getElementById('listaNotas').innerHTML = `
+                <p class="text-xs text-stone-500 italic bg-stone-50 p-6 rounded-2xl border border-stone-200 col-span-full text-center">
+                    No se pudieron conectar los registros con el servidor.
+                </p>`;
+        }
+    }
+
+    function mostrarNotas(notas) {
+        const contenedor = document.getElementById('listaNotas');
+        const esAdmin = localStorage.getItem('adminLogueado') === 'true';
+
+        if (notas.length === 0) {
+            contenedor.innerHTML = `
+                <p class="text-xs text-stone-500 italic bg-stone-50 p-6 rounded-2xl border border-stone-200 col-span-full text-center">
+                    No hay registros en esta categoría todavía.
+                </p>`;
+            return;
+        }
+
+        contenedor.innerHTML = notas.map(nota => {
+            const fechaFormateada = new Date(nota.fecha_creacion).toLocaleDateString('es-CO', {
+                day: 'numeric', month: 'short', year: 'numeric'
+            });
+
+            const estiloCategoria = obtenerClasesCategoria(nota.categoria);
+
+            const botonEditarHTML = esAdmin ? `
+                <button type="button" 
+                        onclick='abrirModalEditarNota(${JSON.stringify(nota)})' 
+                        class="text-xs font-bold text-[#D98C6C] hover:underline cursor-pointer">
+                    ✏️ Editar
+                </button>
+            ` : '';
+
+            return `
+                <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 space-y-3 flex flex-col justify-between shadow-xs transition-all hover:shadow-md">
+                    <div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] font-bold px-3 py-1 rounded-full inline-block mb-2 ${estiloCategoria}">
+                                ${nota.categoria}
+                            </span>
+                            ${botonEditarHTML}
+                        </div>
+                        <p class="text-xs text-stone-700 leading-relaxed">${nota.mensaje}</p>
+                        ${nota.imagen ? `<img src="${nota.imagen}" alt="Foto de caso" class="mt-3 rounded-xl w-full max-h-96 object-contain bg-stone-900/5 border border-stone-200">` : ''}
+                    </div>
+                    <div class="text-[10px] text-stone-400 pt-3 border-t border-stone-200 flex justify-between items-center">
+                        <span>Responsable: <strong class="text-stone-700">${nota.autor}</strong></span>
+                        <span>${fechaFormateada}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function filtrarCategoria(categoria) {
+        document.querySelectorAll('#filtrosContainer button').forEach(btn => {
+            btn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer';
+        });
+        const btnActivo = document.getElementById('filtro-' + categoria);
+        if(btnActivo) {
+            btnActivo.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-[#F4B49A] text-stone-900 transition-all shadow-sm cursor-pointer';
+        }
+
+        if (categoria === 'Todas') {
+            mostrarNotas(todasLasNotas);
+        } else {
+            const filtradas = todasLasNotas.filter(n => n.categoria === categoria);
+            mostrarNotas(filtradas);
+        }
+    }
+
+    // --- LOGIN DE ADMINISTRADOR ---
+ async function manejarLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+
+        try {
+            const response = await fetch('http://localhost:3002/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const resultado = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem('adminLogueado', 'true');
+
+                document.getElementById('seccionLogin').classList.add('hidden');
+                document.getElementById('seccionCrearNota').classList.remove('hidden');
+                
+                // 🔑 ¡AQUÍ ESTÁ EL TRUCO! Esta línea obliga a aparecer al botón de artículos:
+                const btnArticulo = document.getElementById('btnNuevoArticulo');
+                if (btnArticulo) {
+                    btnArticulo.classList.remove('hidden');
+                }
+                
+                // Recargamos ambas listas para que se pinten con permisos de admin
+                cargarNotas(); 
+                cargarArticulos();
+            } else {
+                alert('Error: ' + (resultado.error || 'Credenciales inválidas'));
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('No se pudo conectar con el servidor.');
+        }
+    }
+    function cerrarSesionAdmin() {
+        localStorage.removeItem('adminLogueado');
+
+        const loginForm = document.getElementById('loginForm');
+        if(loginForm) loginForm.reset();
+        
+        const secCrearNota = document.getElementById('seccionCrearNota');
+        if(secCrearNota) secCrearNota.classList.add('hidden');
+        
+        const secLogin = document.getElementById('seccionLogin');
+        if(secLogin) secLogin.classList.remove('hidden');
+        
+        cerrarModalRegistro();
+        cargarNotas();
+        cargarArticulos();
+    }
+
+    // --- GESTIÓN DE NOTAS DE BITÁCORA ---
+    function abrirModalCrearNota() {
+        document.getElementById('notaForm').reset();
+        document.getElementById('nota_id').value = ''; 
+        document.getElementById('modalTituloNota').textContent = 'Registrar nuevo caso o nota';
+        document.getElementById('btnGuardarNota').textContent = 'Guardar en MySQL';
+        document.getElementById('btnEliminarNota').classList.add('hidden');
+        
+        document.getElementById('modal-registro').classList.remove('hidden');
+        document.getElementById('seccionLogin').classList.add('hidden');
+        document.getElementById('seccionCrearNota').classList.remove('hidden');
+    }
+
+    function abrirModalEditarNota(nota) {
+        document.getElementById('nota_id').value = nota.id;
+        document.getElementById('autor').value = nota.autor;
+        document.getElementById('categoria').value = nota.categoria;
+        document.getElementById('mensaje').value = nota.mensaje;
+        
+        document.getElementById('modalTituloNota').textContent = 'Editar registro de la bitácora';
+        document.getElementById('btnGuardarNota').textContent = 'Actualizar Registro';
+        document.getElementById('btnEliminarNota').classList.remove('hidden');
+        
+        document.getElementById('modal-registro').classList.remove('hidden');
+        document.getElementById('seccionLogin').classList.add('hidden');
+        document.getElementById('seccionCrearNota').classList.remove('hidden');
+    }
+
+    document.getElementById('notaForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const id = document.getElementById('nota_id').value;
+        const formData = new FormData(this);
+        
+        const url = id ? `http://localhost:3002/api/notas/${id}` : 'http://localhost:3002/api/notas';
+        const metodo = id ? 'PUT' : 'POST';
+
+        try {
+            const response = await fetch(url, { method: metodo, body: formData });
+            const resultado = await response.json();
+            
+            if (response.ok) {
+                alert(resultado.mensaje || '¡Operación realizada con éxito!');
+                this.reset();
+                cerrarSesionAdmin();
+                cargarNotas(); 
+            } else {
+                alert('Error: ' + (resultado.error || 'Hubo un error al procesar la solicitud.'));
+            }
+        } catch (error) {
+            console.error('Error de red:', error);
+            alert('No se pudo conectar con el servidor.');
+        }
+    });
+
+    async function eliminarNotaActual() {
+        const id = document.getElementById('nota_id').value;
+        if (!id) return;
+
+        if (confirm('¿Estás seguro de que deseas eliminar esta nota de la bitácora?')) {
+            try {
+                const response = await fetch(`http://localhost:3002/api/notas/${id}`, { method: 'DELETE' });
+                const resultado = await response.json();
+                
+                if (response.ok) {
+                    alert(resultado.mensaje);
+                    cerrarSesionAdmin();
+                    cargarNotas(); 
+                } else {
+                    alert('Error: ' + (resultado.error || 'No se pudo eliminar'));
+                }
+            } catch (error) {
+                console.error('Error de red:', error);
+                alert('No se pudo conectar con el servidor.');
+            }
+        }
+    }
+
+    // --- SOLICITUDES DE APOYO (BRÚJULA) ---
+    async function enviarSolicitudApoyo(e) {
+        e.preventDefault();
+        const datos = {
+            nombre: document.getElementById('nombreApoyo').value,
+            telefono: document.getElementById('telefonoApoyo').value,
+            areaApoyo: document.getElementById('areaApoyo').value,
+            detalle: document.getElementById('detalleApoyo').value
+        };
+
+        try {
+            const response = await fetch('http://localhost:3002/api/solicitudes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
+            });
+
+            const resultado = await response.json();
+            
+            if (response.ok) {
+                alert(`¡Gracias ${datos.nombre}! Hemos recibido tu mensaje con absoluto respeto y confidencialidad.`);
+                document.getElementById('solicitudApoyoForm').reset();
+                cerrarModalApoyo();
+            } else {
+                alert('Hubo un error al enviar tu solicitud: ' + (resultado.error || 'Intenta de nuevo'));
+            }
+        } catch (error) {
+            console.error('Error de conexión:', error);
+            alert('No se pudo conectar con el servidor.');
+        }
+    }
+
+
+    // ==========================================
+    // --- GESTIÓN DE ARTÍCULOS Y GUÍAS (NODE.JS) ---
+    // ==========================================
+
+// --- CARGAR ARTÍCULOS DESDE NODE.JS ---
+async function cargarArticulos() {
+    try {
+        const response = await fetch('http://localhost:3002/api/articulos');
+        const data = await response.json();
+        const contenedor = document.getElementById('listaArticulos');
+        
+        // Controlamos la visibilidad del botón de crear según el estado de la sesión
+        const esAdmin = localStorage.getItem('adminLogueado') === 'true';
+        const btnArticulo = document.getElementById('btnNuevoArticulo');
+        
+        if (btnArticulo) {
+            btnArticulo.style.display = esAdmin ? 'flex' : 'none';
+        }
+
+        if (!data || data.length === 0) {
+            contenedor.innerHTML = `<p class="text-xs text-stone-500 italic p-3 text-center">No hay artículos publicados aún.</p>`;
+            return;
+        }
+
+// En tu función cargarArticulos() en la página principal:
+contenedor.innerHTML = data.map(art => `
+    <a href="articulo.html?id=${art.id}" 
+         class="block p-3.5 rounded-2xl bg-stone-50 border border-stone-200 hover:border-[#D98C6C] transition-all cursor-pointer group">
+        <span class="text-[10px] font-bold text-[#D98C6C] uppercase tracking-wider">${art.categoria}</span>
+        <h4 class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] mt-0.5">${art.titulo}</h4>
+        <p class="text-[11px] text-stone-500 mt-1 line-clamp-2">${art.resumen}</p>
+    </a>
+`).join('');
+    } catch (error) {
+        console.error("Error al cargar artículos:", error);
+    }
+}
+    function abrirModalCrearArticulo() {
+        const form = document.getElementById('articuloForm');
+        if (form) form.reset();
+        
+        document.getElementById('articulo_id').value = ''; 
+        document.getElementById('modalTituloArticulo').innerText = "Crear Nuevo Artículo o Guía";
+        
+        const btnEliminar = document.getElementById('btnEliminarArticulo');
+        if (btnEliminar) btnEliminar.classList.add('hidden');
+        
+        document.getElementById('modal-articulo').classList.remove('hidden');
+    }
+
+    function abrirEditarArticulo(art) {
+        // Solo permite editar si es administrador
+        if (localStorage.getItem('adminLogueado') !== 'true') return;
+
+        document.getElementById('articulo_id').value = art.id;
+        document.getElementById('art_titulo').value = art.titulo;
+        document.getElementById('art_categoria').value = art.categoria;
+        document.getElementById('art_resumen').value = art.resumen;
+        document.getElementById('art_contenido').value = art.contenido;
+        
+        document.getElementById('modalTituloArticulo').innerText = "Editar Artículo o Guía";
+        
+        const btnEliminar = document.getElementById('btnEliminarArticulo');
+        if (btnEliminar) btnEliminar.classList.remove('hidden');
+        
+        document.getElementById('modal-articulo').classList.remove('hidden');
+    }
+
+    function cerrarModalArticulo() {
+        document.getElementById('modal-articulo').classList.add('hidden');
+    }
+
+    // --- GUARDAR O ACTUALIZAR ARTÍCULO EN NODE.JS ---
+    async function guardarArticulo(event) {
+        event.preventDefault();
+        const id = document.getElementById('articulo_id').value;
+        const formData = new FormData(document.getElementById('articuloForm'));
+
+        const url = id ? `http://localhost:3002/api/articulos/${id}` : 'http://localhost:3002/api/articulos';
+        const metodo = id ? 'PUT' : 'POST';
+
+        try {
+            const response = await fetch(url, {
+                method: metodo,
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                alert(data.mensaje || '¡Artículo guardado con éxito!');
+                cerrarModalArticulo();
+                cargarArticulos();
+            } else {
+                alert("Error al guardar: " + (data.error || 'Ocurrió un problema'));
+            }
+        } catch (error) {
+            console.error("Error de red:", error);
+            alert("No se pudo conectar con el servidor.");
+        }
+    }
+
+    // --- ELIMINAR ARTÍCULO ---
+    async function eliminarArticuloActual() {
+        const id = document.getElementById('articulo_id').value;
+        if (!id) return;
+
+        if (confirm('¿Estás seguro de que deseas eliminar este artículo?')) {
+            try {
+                const response = await fetch(`http://localhost:3002/api/articulos/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alert(data.mensaje || 'Artículo eliminado');
+                    cerrarModalArticulo();
+                    cargarArticulos();
+                } else {
+                    alert('Error: ' + (data.error || 'No se pudo eliminar'));
+                }
+            } catch (error) {
+                console.error('Error de red:', error);
+                alert('No se pudo conectar con el servidor.');
+            }
+        }
+    }
+
+    // --- INICIALIZADOR ÚNICO AL CARGAR LA PÁGINA ---
+    document.addEventListener("DOMContentLoaded", () => {
+        cargarNotas();
+        cargarArticulos();
+
+        if (localStorage.getItem('adminLogueado') === 'true') {
+            const btnArticulo = document.getElementById('btnNuevoArticulo');
+            if (btnArticulo) {
+                btnArticulo.classList.remove('hidden');
+            }
+        }
+    });
+
+
+    // --------------------
+let todosLosArticulos = []; // Guardamos todos aquí cuando cargan
+
+// Modificas tu función cargarArticulos para guardar los datos:
+async function cargarArticulos() {
+    try {
+        const response = await fetch('http://localhost:3002/api/articulos');
+        todosLosArticulos = await response.json();
+        mostrarArticulos(todosLosArticulos);
+    } catch (error) {
+        console.error("Error al cargar artículos:", error);
+    }
+}
+
+// Función para pintar la lista
+function mostrarArticulos(lista) {
+    const contenedor = document.getElementById('listaArticulos');
+    if (!lista || lista.length === 0) {
+        contenedor.innerHTML = `<p class="text-xs text-stone-500 italic p-3 text-center">No se encontraron artículos.</p>`;
+        return;
+    }
+    contenedor.innerHTML = lista.map(art => `
+        <a href="articulo.html?id=${art.id}" class="block p-3.5 rounded-2xl bg-stone-50 border border-stone-200 hover:border-[#D98C6C] transition-all cursor-pointer group mb-2">
+            <span class="text-[10px] font-bold text-[#D98C6C] uppercase tracking-wider">${art.categoria}</span>
+            <h4 class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] mt-0.5">${art.titulo}</h4>
+            <p class="text-[11px] text-stone-500 mt-1 line-clamp-2">${art.resumen}</p>
+        </a>
+    `).join('');
+}
+
+// Función que filtra cuando escriben en el buscador
+function filtrarArticulos(texto) {
+    const textoBusqueda = texto.toLowerCase();
+    const filtrados = todosLosArticulos.filter(art => 
+        art.titulo.toLowerCase().includes(textoBusqueda) || 
+        art.resumen.toLowerCase().includes(textoBusqueda) ||
+        art.categoria.toLowerCase().includes(textoBusqueda)
+    );
+    mostrarArticulos(filtrados);
+}
+</script>
+</body>
+</html>
