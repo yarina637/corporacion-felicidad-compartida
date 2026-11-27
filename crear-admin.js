@@ -2,8 +2,8 @@ const bcrypt = require('bcrypt');
 const mysql = require('mysql2');
 
 // Conexión a MySQL en la nube (con respaldo local para pruebas)
+// Conexión a MySQL en la nube (con respaldo local para pruebas)
 const pool = mysql.createPool({
-  const db = pool;
   host: process.env.DB_HOST,
   port: process.env.DB_PORT || 4000,
   user: process.env.DB_USER,
@@ -14,6 +14,8 @@ const pool = mysql.createPool({
   queueLimit: 0,
   ssl: { rejectUnauthorized: true }
 });
+
+const db = pool;
 
 
 async function crear() {
