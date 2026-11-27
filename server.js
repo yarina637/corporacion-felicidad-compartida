@@ -33,20 +33,19 @@ const upload = multer({ storage: storage });
 // Conexión a tu MySQL de XAMPP
 // Conexión a MySQL en la nube (con respaldo local para pruebas)
 const pool = mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 3306,
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'fundacion_luz_db',
-    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT || 4000,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME || 'test',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  ssl: { rejectUnauthorized: true }
 });
 
-db.connect((err) => {
-    if (err) {
-        console.error('❌ Error conectando a MySQL:', err.message);
-        return;
-    }
-    console.log('✅ Conectado exitosamente a la base de datos MySQL');
+pool.on('error', (err) => {
+  console.error('Error en el pool de TiDB:', err);
 });
 
 
