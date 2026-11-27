@@ -31,11 +31,14 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 // Conexión a tu MySQL de XAMPP
+// Conexión a MySQL en la nube (con respaldo local para pruebas)
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',      // Usuario por defecto en XAMPP
-    password: '',      // Contraseña vacía por defecto en XAMPP
-    database: 'fundacion_luz_db'
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 3306,
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'fundacion_luz_db',
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined
 });
 
 db.connect((err) => {
@@ -45,6 +48,7 @@ db.connect((err) => {
     }
     console.log('✅ Conectado exitosamente a la base de datos MySQL');
 });
+
 
 // RUTA 1: Obtener todo el historial de notas (GET)
 app.get('/api/notas', (req, res) => {
