@@ -32,8 +32,8 @@ const upload = multer({ storage: storage });
 
 // Conexión a tu MySQL de XAMPP
 // Conexión a MySQL en la nube (con respaldo local para pruebas)
+// Conexión a MySQL en la nube (con respaldo local para pruebas)
 const pool = mysql.createPool({
-    const db = pool;
   host: process.env.DB_HOST,
   port: process.env.DB_PORT || 4000,
   user: process.env.DB_USER,
@@ -45,6 +45,7 @@ const pool = mysql.createPool({
   ssl: { rejectUnauthorized: true }
 });
 
+const db = pool;
 pool.on('error', (err) => {
   console.error('Error en el pool de TiDB:', err);
 });
