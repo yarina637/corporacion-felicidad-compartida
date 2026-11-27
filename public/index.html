@@ -637,9 +637,12 @@
     }
 
     // Inicializar iconos de Lucide
-    lucide.createIcons();
+    if (window.lucide) {
+        lucide.createIcons();
+    }
 
     let todasLasNotas = [];
+    let todosLosArticulos = [];
 
     // --- MODALES GENERALES ---
     function abrirModalRegistro() { 
@@ -662,7 +665,7 @@
         document.getElementById('modal-apoyo').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         const selectArea = document.getElementById('areaApoyo');
-        if(selectArea) { selectArea.value = areaDeseada; }
+        if (selectArea) { selectArea.value = areaDeseada; }
     }
     function cerrarModalApoyo() { document.getElementById('modal-apoyo').classList.add('hidden'); document.body.style.overflow = ''; }
 
@@ -696,7 +699,7 @@
     // --- CARGAR Y MOSTRAR NOTAS (BITÁCORA) ---
     async function cargarNotas() {
         try {
-            const response = await fetch('http://localhost:3002/api/notas');
+            const response = await fetch('/api/notas');
             todasLasNotas = await response.json();
             mostrarNotas(todasLasNotas);
         } catch (error) {
@@ -712,7 +715,7 @@
         const contenedor = document.getElementById('listaNotas');
         const esAdmin = localStorage.getItem('adminLogueado') === 'true';
 
-        if (notas.length === 0) {
+        if (!notas || notas.length === 0) {
             contenedor.innerHTML = `
                 <p class="text-xs text-stone-500 italic bg-stone-50 p-6 rounded-2xl border border-stone-200 col-span-full text-center">
                     No hay registros en esta categoría todavía.
@@ -761,7 +764,7 @@
             btn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 transition-all cursor-pointer';
         });
         const btnActivo = document.getElementById('filtro-' + categoria);
-        if(btnActivo) {
+        if (btnActivo) {
             btnActivo.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-[#F4B49A] text-stone-900 transition-all shadow-sm cursor-pointer';
         }
 
@@ -774,13 +777,13 @@
     }
 
     // --- LOGIN DE ADMINISTRADOR ---
- async function manejarLogin(e) {
+    async function manejarLogin(e) {
         e.preventDefault();
         const email = document.getElementById('loginEmail').value;
         const password = document.getElementById('loginPassword').value;
 
         try {
-            const response = await fetch('/api/solicitudes', {
+            const response = await fetch('/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
@@ -794,13 +797,11 @@
                 document.getElementById('seccionLogin').classList.add('hidden');
                 document.getElementById('seccionCrearNota').classList.remove('hidden');
                 
-                // 🔑 ¡AQUÍ ESTÁ EL TRUCO! Esta línea obliga a aparecer al botón de artículos:
                 const btnArticulo = document.getElementById('btnNuevoArticulo');
                 if (btnArticulo) {
                     btnArticulo.classList.remove('hidden');
                 }
                 
-                // Recargamos ambas listas para que se pinten con permisos de admin
                 cargarNotas(); 
                 cargarArticulos();
             } else {
@@ -811,17 +812,18 @@
             alert('No se pudo conectar con el servidor.');
         }
     }
+
     function cerrarSesionAdmin() {
         localStorage.removeItem('adminLogueado');
 
         const loginForm = document.getElementById('loginForm');
-        if(loginForm) loginForm.reset();
+        if (loginForm) loginForm.reset();
         
         const secCrearNota = document.getElementById('seccionCrearNota');
-        if(secCrearNota) secCrearNota.classList.add('hidden');
+        if (secCrearNota) secCrearNota.classList.add('hidden');
         
         const secLogin = document.getElementById('seccionLogin');
-        if(secLogin) secLogin.classList.remove('hidden');
+        if (secLogin) secLogin.classList.remove('hidden');
         
         cerrarModalRegistro();
         cargarNotas();
@@ -861,7 +863,7 @@
         const id = document.getElementById('nota_id').value;
         const formData = new FormData(this);
         
-        const url = id ? `http://localhost:3002/api/notas/${id}` : 'http://localhost:3002/api/notas';
+        const url = id ? `/api/notas/${id}` : '/api/notas';
         const metodo = id ? 'PUT' : 'POST';
 
         try {
@@ -888,11 +890,13 @@
 
         if (confirm('¿Estás seguro de que deseas eliminar esta nota de la bitácora?')) {
             try {
-               const url = id ? `/api/articulos/${id}` : '/api/articulos';
+                const response = await fetch(`/api/notas/${id}`, {
+                    method: 'DELETE'
+                });
                 const resultado = await response.json();
                 
                 if (response.ok) {
-                    alert(resultado.mensaje);
+                    alert(resultado.mensaje || 'Nota eliminada');
                     cerrarSesionAdmin();
                     cargarNotas(); 
                 } else {
@@ -916,7 +920,7 @@
         };
 
         try {
-                    const response = await fetch('/api/solicitudes', {
+            const response = await fetch('/api/solicitudes', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(datos)
@@ -937,46 +941,50 @@
         }
     }
 
-
     // ==========================================
     // --- GESTIÓN DE ARTÍCULOS Y GUÍAS (NODE.JS) ---
     // ==========================================
+    async function cargarArticulos() {
+        try {
+            const response = await fetch('/api/articulos');
+            todosLosArticulos = await response.json();
+            mostrarArticulos(todosLosArticulos);
 
-// --- CARGAR ARTÍCULOS DESDE NODE.JS ---
-async function cargarArticulos() {
-    try {
-        
-         const response = await fetch('/api/articulos', {
-
-        const data = await response.json();
-        const contenedor = document.getElementById('listaArticulos');
-        
-        // Controlamos la visibilidad del botón de crear según el estado de la sesión
-        const esAdmin = localStorage.getItem('adminLogueado') === 'true';
-        const btnArticulo = document.getElementById('btnNuevoArticulo');
-        
-        if (btnArticulo) {
-            btnArticulo.style.display = esAdmin ? 'flex' : 'none';
+            const esAdmin = localStorage.getItem('adminLogueado') === 'true';
+            const btnArticulo = document.getElementById('btnNuevoArticulo');
+            if (btnArticulo) {
+                btnArticulo.style.display = esAdmin ? 'flex' : 'none';
+            }
+        } catch (error) {
+            console.error("Error al cargar artículos:", error);
         }
+    }
 
-        if (!data || data.length === 0) {
-            contenedor.innerHTML = `<p class="text-xs text-stone-500 italic p-3 text-center">No hay artículos publicados aún.</p>`;
+    function mostrarArticulos(lista) {
+        const contenedor = document.getElementById('listaArticulos');
+        if (!lista || lista.length === 0) {
+            contenedor.innerHTML = `<p class="text-xs text-stone-500 italic p-3 text-center">No se encontraron artículos.</p>`;
             return;
         }
-
-// En tu función cargarArticulos() en la página principal:
-contenedor.innerHTML = data.map(art => `
-    <a href="articulo.html?id=${art.id}" 
-         class="block p-3.5 rounded-2xl bg-stone-50 border border-stone-200 hover:border-[#D98C6C] transition-all cursor-pointer group">
-        <span class="text-[10px] font-bold text-[#D98C6C] uppercase tracking-wider">${art.categoria}</span>
-        <h4 class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] mt-0.5">${art.titulo}</h4>
-        <p class="text-[11px] text-stone-500 mt-1 line-clamp-2">${art.resumen}</p>
-    </a>
-`).join('');
-    } catch (error) {
-        console.error("Error al cargar artículos:", error);
+        contenedor.innerHTML = lista.map(art => `
+            <a href="articulo.html?id=${art.id}" class="block p-3.5 rounded-2xl bg-stone-50 border border-stone-200 hover:border-[#D98C6C] transition-all cursor-pointer group mb-2">
+                <span class="text-[10px] font-bold text-[#D98C6C] uppercase tracking-wider">${art.categoria}</span>
+                <h4 class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] mt-0.5">${art.titulo}</h4>
+                <p class="text-[11px] text-stone-500 mt-1 line-clamp-2">${art.resumen}</p>
+            </a>
+        `).join('');
     }
-}
+
+    function filtrarArticulos(texto) {
+        const textoBusqueda = texto.toLowerCase();
+        const filtrados = todosLosArticulos.filter(art => 
+            art.titulo.toLowerCase().includes(textoBusqueda) || 
+            art.resumen.toLowerCase().includes(textoBusqueda) ||
+            art.categoria.toLowerCase().includes(textoBusqueda)
+        );
+        mostrarArticulos(filtrados);
+    }
+
     function abrirModalCrearArticulo() {
         const form = document.getElementById('articuloForm');
         if (form) form.reset();
@@ -991,7 +999,6 @@ contenedor.innerHTML = data.map(art => `
     }
 
     function abrirEditarArticulo(art) {
-        // Solo permite editar si es administrador
         if (localStorage.getItem('adminLogueado') !== 'true') return;
 
         document.getElementById('articulo_id').value = art.id;
@@ -1012,14 +1019,12 @@ contenedor.innerHTML = data.map(art => `
         document.getElementById('modal-articulo').classList.add('hidden');
     }
 
-    // --- GUARDAR O ACTUALIZAR ARTÍCULO EN NODE.JS ---
     async function guardarArticulo(event) {
         event.preventDefault();
         const id = document.getElementById('articulo_id').value;
         const formData = new FormData(document.getElementById('articuloForm'));
 
-const url = id ? `/api/articulos/${id}` : '/api/articulos';
-        
+        const url = id ? `/api/articulos/${id}` : '/api/articulos';
         const metodo = id ? 'PUT' : 'POST';
 
         try {
@@ -1043,15 +1048,13 @@ const url = id ? `/api/articulos/${id}` : '/api/articulos';
         }
     }
 
-    // --- ELIMINAR ARTÍCULO ---
     async function eliminarArticuloActual() {
         const id = document.getElementById('articulo_id').value;
         if (!id) return;
 
         if (confirm('¿Estás seguro de que deseas eliminar este artículo?')) {
             try {
-const response = await fetch(`/api/articulos/${id}`, {
-    
+                const response = await fetch(`/api/articulos/${id}`, {
                     method: 'DELETE'
                 });
                 
@@ -1083,48 +1086,6 @@ const response = await fetch(`/api/articulos/${id}`, {
             }
         }
     });
-
-
-    // --------------------
-let todosLosArticulos = []; // Guardamos todos aquí cuando cargan
-
-// Modificas tu función cargarArticulos para guardar los datos:
-async function cargarArticulos() {
-    try {
-        const response = await fetch('http://localhost:3002/api/articulos');
-        todosLosArticulos = await response.json();
-        mostrarArticulos(todosLosArticulos);
-    } catch (error) {
-        console.error("Error al cargar artículos:", error);
-    }
-}
-
-// Función para pintar la lista
-function mostrarArticulos(lista) {
-    const contenedor = document.getElementById('listaArticulos');
-    if (!lista || lista.length === 0) {
-        contenedor.innerHTML = `<p class="text-xs text-stone-500 italic p-3 text-center">No se encontraron artículos.</p>`;
-        return;
-    }
-    contenedor.innerHTML = lista.map(art => `
-        <a href="articulo.html?id=${art.id}" class="block p-3.5 rounded-2xl bg-stone-50 border border-stone-200 hover:border-[#D98C6C] transition-all cursor-pointer group mb-2">
-            <span class="text-[10px] font-bold text-[#D98C6C] uppercase tracking-wider">${art.categoria}</span>
-            <h4 class="font-bold text-xs text-stone-900 group-hover:text-[#D98C6C] mt-0.5">${art.titulo}</h4>
-            <p class="text-[11px] text-stone-500 mt-1 line-clamp-2">${art.resumen}</p>
-        </a>
-    `).join('');
-}
-
-// Función que filtra cuando escriben en el buscador
-function filtrarArticulos(texto) {
-    const textoBusqueda = texto.toLowerCase();
-    const filtrados = todosLosArticulos.filter(art => 
-        art.titulo.toLowerCase().includes(textoBusqueda) || 
-        art.resumen.toLowerCase().includes(textoBusqueda) ||
-        art.categoria.toLowerCase().includes(textoBusqueda)
-    );
-    mostrarArticulos(filtrados);
-}
 </script>
 </body>
 </html>
