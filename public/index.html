@@ -780,7 +780,7 @@
         const password = document.getElementById('loginPassword').value;
 
         try {
-            const response = await fetch('http://localhost:3002/api/login', {
+            const response = await fetch('/api/solicitudes', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
@@ -888,7 +888,7 @@
 
         if (confirm('¿Estás seguro de que deseas eliminar esta nota de la bitácora?')) {
             try {
-                const response = await fetch(`http://localhost:3002/api/notas/${id}`, { method: 'DELETE' });
+               const url = id ? `/api/articulos/${id}` : '/api/articulos';
                 const resultado = await response.json();
                 
                 if (response.ok) {
@@ -916,7 +916,7 @@
         };
 
         try {
-            const response = await fetch('http://localhost:3002/api/solicitudes', {
+                    const response = await fetch('/api/solicitudes', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(datos)
@@ -945,7 +945,9 @@
 // --- CARGAR ARTÍCULOS DESDE NODE.JS ---
 async function cargarArticulos() {
     try {
-        const response = await fetch('http://localhost:3002/api/articulos');
+        
+         const response = await fetch('/api/articulos', {
+
         const data = await response.json();
         const contenedor = document.getElementById('listaArticulos');
         
@@ -1016,7 +1018,8 @@ contenedor.innerHTML = data.map(art => `
         const id = document.getElementById('articulo_id').value;
         const formData = new FormData(document.getElementById('articuloForm'));
 
-        const url = id ? `http://localhost:3002/api/articulos/${id}` : 'http://localhost:3002/api/articulos';
+const url = id ? `/api/articulos/${id}` : '/api/articulos';
+        
         const metodo = id ? 'PUT' : 'POST';
 
         try {
@@ -1047,7 +1050,8 @@ contenedor.innerHTML = data.map(art => `
 
         if (confirm('¿Estás seguro de que deseas eliminar este artículo?')) {
             try {
-                const response = await fetch(`http://localhost:3002/api/articulos/${id}`, {
+const response = await fetch(`/api/articulos/${id}`, {
+    
                     method: 'DELETE'
                 });
                 
