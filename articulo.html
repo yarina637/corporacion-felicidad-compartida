@@ -80,19 +80,18 @@
                 return;
             }
 
-            try {
-                const response = await fetch(`http://localhost:3002/api/articulos/${id}`);
-                if (!response.ok) throw new Error('No se pudo cargar el artículo');
-                
-                const art = await response.json();
+        try {
+            const response = await fetch(`/api/articulos/${id}`);
+            if (!response.ok) throw new Error('No se pudo cargar el artículo');
+            
+            const art = await response.json();
 
                 const fechaFormateada = new Date(art.fecha || Date.now()).toLocaleDateString('es-CO', {
                     day: 'numeric', month: 'long', year: 'numeric'
                 });
 
                 // Si tiene imagen subida la usa; si no, usa 'portada.png' por defecto
-                const imagenSrc = art.imagen ? `http://localhost:3002${art.imagen}` : 'portada.png';
-
+                const imagenSrc = art.imagen ? art.imagen : 'portada.png';
 document.getElementById('detalleArticulo').innerHTML = `
     <div class="space-y-3">
         <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#F4B49A]/20 text-stone-800 inline-block">
