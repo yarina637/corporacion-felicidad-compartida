@@ -5,7 +5,7 @@ const path = require('path');
 const multer = require('multer');
 
 const app = express();
-const PORT = 3002;
+const PORT = process.env.PORT || 3002;
 
 
 // Permite que Express sirva todos los archivos HTML, CSS y JS que estén en la raíz del proyecto
